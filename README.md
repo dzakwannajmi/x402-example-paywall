@@ -78,6 +78,8 @@ expected and the actual value and what to change. Fix the block (or delete it) a
   `pull_request_target`.
 - The actions are pinned to full commit SHAs.
 
+Evidence pull request (do not merge): it changes this line only, to show the comment of Wasit's read-only tier with the line that counts the recent failures on `main`.
+
 ## License
 
 MIT. See `LICENSE`.
