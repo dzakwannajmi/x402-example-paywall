@@ -38,7 +38,7 @@ On every pull request, every push to `main` and every manual run (workflow_dispa
 
 On a pull request the payment checks are not run, and the key is not given to the job. MPP has no check that needs
 no payment, so on a pull request the MPP route has no verdict ("not run: read-only tier"); that is not counted as a
-change since `main`.
+change since `main`, even though `main` has a verdict for it from its last payment run.
 
 ## Run the same checks on your computer
 
