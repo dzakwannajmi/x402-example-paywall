@@ -54,7 +54,7 @@ jobs:
       # Pin Wasit to a full commit SHA of its repository, never a branch name.
       # The payment tier pays on the Stellar test network only, on a push to main and on workflow_dispatch.
       # On a pull request it runs the read-only checks, and the key is not given to the job.
-      - uses: wasit-dev/wasit/action@38d8a867878a2aad6cc26625912ab7d0ce5af1e4
+      - uses: wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c
         with:
           config: wasit.config.json
           tier: payment
