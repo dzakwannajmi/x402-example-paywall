@@ -12,16 +12,22 @@
     "feedback": "node scripts/feedback.mjs"
   },
   "dependencies": {
+    "@stellar/mpp": "0.7.1",
     "@stellar/stellar-sdk": "16.3.1",
     "@x402/core": "2.28.0",
     "@x402/express": "2.28.0",
     "@x402/stellar": "2.28.0",
-    "express": "5.1.0"
+    "express": "5.1.0",
+    "mppx": "0.8.14"
   },
   "engines": {
     "node": ">=22"
   },
   "overrides": {
-    "axios": "1.20.0"
+    "axios": "1.20.0",
+    "@stellar/mpp": {
+      "@stellar/stellar-sdk": "$@stellar/stellar-sdk",
+      "mppx": "$mppx"
+    }
   }
 }

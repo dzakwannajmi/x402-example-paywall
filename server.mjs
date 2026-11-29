@@ -6,6 +6,8 @@ import { Keypair, StrKey } from "@stellar/stellar-sdk";
 import { paymentMiddlewareFromConfig } from "@x402/express";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { ExactStellarScheme } from "@x402/stellar/exact/server";
+// Added to the generated seller for this example project: the same quote, sold with MPP (see mpp.mjs).
+import { addMppRoutes } from "./mpp.mjs";
 
 const projectFile = new URL("./project.json", import.meta.url);
 const project = JSON.parse(fs.readFileSync(projectFile, "utf8"));
@@ -51,7 +53,9 @@ app[method.toLowerCase()](routePath, (req, res) => {
   if (!LANGUAGES.includes(req.get("x-quote-lang") ?? "en")) return res.status(400).json({ error: "unsupported language" });
   return res.json(RESOURCE);
 });
+const mppRoutes = addMppRoutes(app, { payTo, resource: RESOURCE });
 
 app.listen(PORT, "127.0.0.1", () => {
   console.log(`seller ready on http://127.0.0.1:${PORT}${routePath} (${method}, price ${price}, ${NETWORK})`);
+  for (const route of mppRoutes) console.log(`also on http://127.0.0.1:${PORT}: ${route}`);
 });
