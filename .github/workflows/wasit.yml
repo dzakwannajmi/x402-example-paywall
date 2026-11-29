@@ -54,9 +54,11 @@ jobs:
       # Pin Wasit to a full commit SHA of its repository, never a branch name.
       # The payment tier pays on the Stellar test network only, on a push to main and on workflow_dispatch.
       # On a pull request it runs the read-only checks, and the key is not given to the job.
-      - uses: wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c
+      # The same testnet account pays the x402 checks and MPP-01 (the MPP charge route).
+      - uses: wasit-dev/wasit/action@97a5884f9987afcdf8ff9594eabe2c30cb24ecf6
         with:
           config: wasit.config.json
           tier: payment
         env:
           STELLAR_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.WASIT_TESTNET_PAYER || '' }}
+          MPP_PAYER_SECRET: ${{ github.event_name != 'pull_request' && secrets.WASIT_TESTNET_PAYER || '' }}
