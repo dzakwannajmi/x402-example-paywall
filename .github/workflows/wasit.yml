@@ -55,6 +55,8 @@ jobs:
       # The payment tier pays on the Stellar test network only, on a push to main and on workflow_dispatch.
       # On a pull request it runs the read-only checks, and the key is not given to the job.
       # The same testnet account pays the x402 checks and MPP-01 (the MPP charge route).
+      # COMMITMENT_SECRET_HEX signs the commitments of the MPP channel route (MPP-10, 11, 12, 14): off-chain, no
+      # transaction. It is the key the example's channel was opened with, and is not given on a pull request either.
       - uses: wasit-dev/wasit/action@97a5884f9987afcdf8ff9594eabe2c30cb24ecf6
         with:
           config: wasit.config.json
@@ -62,3 +64,4 @@ jobs:
         env:
           STELLAR_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.WASIT_TESTNET_PAYER || '' }}
           MPP_PAYER_SECRET: ${{ github.event_name != 'pull_request' && secrets.WASIT_TESTNET_PAYER || '' }}
+          COMMITMENT_SECRET_HEX: ${{ github.event_name != 'pull_request' && secrets.COMMITMENT_SECRET_HEX || '' }}

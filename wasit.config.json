@@ -15,6 +15,14 @@
   "endpoints": [
     { "name": "quote-of-the-day", "protocol": "x402", "path": "/paid", "method": "GET",
       "reject": { "headers": { "x-quote-lang": "xx" }, "note": "a language the quote does not exist in must be refused" } },
-    { "name": "quote-mpp-charge", "protocol": "mpp-charge", "path": "/mpp/quote", "method": "GET" }
+    { "name": "quote-mpp-charge", "protocol": "mpp-charge", "path": "/mpp/quote", "method": "GET" },
+    { "name": "quote-mpp-channel", "protocol": "mpp-channel", "path": "/mpp/channel", "method": "GET",
+      "channel": "CBJJLXRNSFBXXYIYMDM2F5WYTTZOAJODD6Y734MEB5ASN33Q6T77XCUE",
+      "expect": {
+        "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "from": "GCW2GJL3Y7HIJ56S5AOT3OLDXTB24WGE5W5LWTWYF6BXEU4SOFNPIPMM",
+        "to": "GDPAPDZWAKBXUPCNMI4YHAZ7DS7UOUTPGXAFDSWZG4URRMWHFSQTDQBM",
+        "refundWaitingPeriod": 17280
+      } }
   ]
 }
