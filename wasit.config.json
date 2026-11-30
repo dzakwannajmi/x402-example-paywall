@@ -15,6 +15,7 @@
   "endpoints": [
     { "name": "quote-of-the-day", "protocol": "x402", "path": "/paid", "method": "GET",
       "reject": { "headers": { "x-quote-lang": "xx" }, "note": "a language the quote does not exist in must be refused" } },
+    { "name": "quote-once", "protocol": "x402", "path": "/once", "method": "GET" },
     { "name": "quote-mpp-charge", "protocol": "mpp-charge", "path": "/mpp/quote", "method": "GET" },
     { "name": "quote-mpp-channel", "protocol": "mpp-channel", "path": "/mpp/channel", "method": "GET",
       "channel": "CBJJLXRNSFBXXYIYMDM2F5WYTTZOAJODD6Y734MEB5ASN33Q6T77XCUE",

@@ -39,9 +39,22 @@ const RESOURCE = {
 
 const app = express();
 
+// A second paid route that can be bought once. After its one paid request is served, every request to it gets 409:
+// the resource is gone, so there is no new 402 to answer with. Wasit shows this as "resource consumed" (X402-06 pays
+// and is served; the checks that need a new challenge are skipped with that reason). It is sold again on each start.
+const ONCE_PATH = "/once";
+let onceSold = false;
+app.use(ONCE_PATH, (_req, res, next) => {
+  if (!onceSold) return next();
+  return res.status(409).json({ error: "resource_consumed", message: "This quote could be bought once, and it was." });
+});
+
 app.use(
   paymentMiddlewareFromConfig(
-    { [`${method} ${routePath}`]: { accepts: { scheme: "exact", price, network: NETWORK, payTo } } },
+    {
+      [`${method} ${routePath}`]: { accepts: { scheme: "exact", price, network: NETWORK, payTo } },
+      [`GET ${ONCE_PATH}`]: { accepts: { scheme: "exact", price, network: NETWORK, payTo } },
+    },
     new HTTPFacilitatorClient({ url: FACILITATOR_URL }),
     [{ network: NETWORK, server: new ExactStellarScheme() }],
   ),
@@ -53,9 +66,15 @@ app[method.toLowerCase()](routePath, (req, res) => {
   if (!LANGUAGES.includes(req.get("x-quote-lang") ?? "en")) return res.status(400).json({ error: "unsupported language" });
   return res.json(RESOURCE);
 });
+// Reached only with a payment the middleware verified; it settles after this answer.
+app.get(ONCE_PATH, (_req, res) => {
+  onceSold = true;
+  return res.json({ title: "Quote of the day, sold once", quote: RESOURCE.quote });
+});
 const mppRoutes = addMppRoutes(app, { payTo, resource: RESOURCE });
 
 app.listen(PORT, "127.0.0.1", () => {
   console.log(`seller ready on http://127.0.0.1:${PORT}${routePath} (${method}, price ${price}, ${NETWORK})`);
+  console.log(`also on http://127.0.0.1:${PORT}: GET ${ONCE_PATH} (x402, ${price}, sold once, then 409)`);
   for (const route of mppRoutes) console.log(`also on http://127.0.0.1:${PORT}: ${route}`);
 });
